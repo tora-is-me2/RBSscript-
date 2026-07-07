@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>RBScripts - Roblox & Free Fire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121625',
+                        card: '#161D2F',
+                        section: '#1E273B',
+                        purple: '#9D7EFF',
+                        lilac: '#B89EFF',
+                        bluebtn: '#2563eb',
+                        greenbtn: '#249975',
+                        redbtn: '#E74C3C',
+                        input: '#22293F',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .grid-resp { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        .pagina { display: none; }
+        .pagina.ativa { display: block; }
+        pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+        .perfil-bolinha { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #9D7EFF; }
+        .botao-galeria { background-color:#2563eb; border-radius:6px; font-weight:bold; padding:10px 14px; display:flex; align-items:center; gap:6px; width:100%; justify-content:center; }
+        input[type="file"] { display:none; }
+    </style>
+</head>
+<body class="bg-dark text-white font-sans scrollbar-hide">
+
+<!-- 📌 CABEÇALHO COM PERFIL -->
+<div id="paginaInicial" class="pagina ativa">
+    <header class="sticky top-0 z-20 bg-dark/95 backdrop-blur border-b border-gray-700/40 px-3 py-3">
+        <div class="flex justify-between items-center mb-2">
+            <h1 class="text-2xl font-bold text-purple">RBSCRIPTS</h1>
+            <img src="https://i.imgur.com/FZ7Qy8L.png" alt="Perfil" class="perfil-bolinha">
+        </div>
+        <div class="flex gap-2">
+            <input id="busca" type="text" placeholder="Buscar..." 
+                   class="flex-1 bg-input rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-purple/60">
+            <button onclick="filtrar()" class="bg-purple px-3 py-2 rounded-lg text-sm">🔍</button>
+        </div>
+        <label class="text-xs text-gray-400 flex items-center gap-1 mt-1">
+            <input type="checkbox" id="exata"> Busca exata
+        </label>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-3 flex justify-between items-center py-3">
+        <h2 class="font-semibold">📂 MEUS SCRIPTS</h2>
+        <button onclick="abrirAdd()" class="bg-purple hover:bg-lilac px-4 py-2 rounded-lg font-medium text-sm">+ ADICIONAR SCRIPT</button>
+    </div>
+
+    <main id="lista" class="px-3 pb-20 grid grid-resp gap-3">
+        <p class="col-span-full text-center text-gray-500 py-8">Nenhum script salvo ainda — clique em <strong>+ ADICIONAR</strong></p>
+    </main>
+</div>
+
+
+<!-- 📄 PÁGINA DO SCRIPT -->
+<div id="paginaDetalhe" class="pagina">
+    <header class="sticky top-0 z-20 bg-dark/95 backdrop-blur border-b border-gray-700/40 px-3 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <button onclick="voltarInicio()" class="text-lg">⬅️ VOLTAR</button>
+            <span class="text-purple font-bold">RBSCRIPTS</span>
+        </div>
+        <img src="https://i.imgur.com/FZ7Qy8L.png" alt="Perfil" class="perfil-bolinha">
+    </header>
+
+    <div class="max-w-4xl mx-auto p-3">
+        <div class="grid md:grid-cols-[1fr_2fr] gap-3 mb-4">
+            <div>
+                <img id="detalheCapa" src="" class="w-full rounded-lg bg-gray-700 min-h-[120px] object-cover">
+                <span class="inline-block bg-yellow-700 text-xs px-2 py-0.5 rounded mt-1">KEY SYSTEM</span>
+            </div>
+            <div>
+                <h2 id="detalheTitulo" class="text-lg font-bold mb-1"></h2>
+                <p id="detalheJogo" class="text-sm text-gray-400 mb-2"></p>
+                <p class="text-xs text-gray-500 mb-3">Adicionado por você</p>
+                <div class="flex flex-wrap gap-2 mb-3">
+                    <button onclick="abrirLinkJogo()" class="bg-greenbtn px-3 py-1.5 rounded text-xs">🔗 LINK DO JOGO</button>
+                    <button onclick="executarScript()" class="bg-bluebtn px-3 py-1.5 rounded text-xs">⚡ EXECUTAR DIRETO</button>
+                </div>
+                <div class="flex gap-4 text-xs text-gray-400">
+                    <span>👍 124</span><span>👎 16</span><span>⭐ FAVORITAR</span><span>⚠️ DENUNCIAR</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-section rounded-lg p-3 mb-3">
+            <h3 class="font-semibold mb-2">📝 DESCRIÇÃO E FUNÇÕES</h3>
+            <div id="detalheDesc" class="text-sm text-gray-300"></div>
+        </div>
+
+        <div class="bg-section rounded-lg p-3 mb-4">
+            <div class="flex justify-between items-center text-xs mb-2">
+                <span>VER CÓDIGO</span>
+                <div class="flex gap-2">
+                    <button onclick="copiarCodigo()" class="bg-purple/70 hover:bg-purple px-2 py-1 rounded">📋 COPIAR</button>
+                    <button onclick="baixarCodigo()" class="bg-purple/70 hover:bg-purple px-2 py-1 rounded">⬇️ BAIXAR</button>
+                </div>
+            </div>
+            <pre id="detalheCodigo" class="bg-dark/70 p-2 rounded-lg overflow-x-auto"></pre>
+        </div>
+
+        <div class="flex gap-2 mb-6">
+            <button onclick="editarScriptAtual()" class="bg-bluebtn hover:bg-blue-700 flex-1 py-2.5 rounded-lg font-medium text-sm">✏️ EDITAR</button>
+            <button onclick="excluirScriptAtual()" class="bg-redbtn/80 hover:bg-redbtn flex-1 py-2.5 rounded-lg font-medium text-sm">🗑️ EXCLUIR</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ➕ FORMULÁRIO -->
+<div id="modalForm" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3">
+    <div class="bg-card rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4">
+        <h3 class="font-bold mb-3" id="tituloModal">ADICIONAR NOVO SCRIPT</h3>
+        <form id="formulario" class="space-y-3">
+            <input type="hidden" id="indiceAtual">
+            <input id="nome" placeholder="NOME DO SCRIPT / JOGO" required 
+                   class="w-full bg-input rounded-lg px-3 py-2 text-sm uppercase focus:ring focus:ring-purple/60">
+            <input id="categoriaJogo" placeholder="JOGO: BLOX FRUITS • FREE FIRE • ..." 
+                   class="w-full bg-input rounded-lg px-3 py-2 text-sm uppercase">
+            <input id="linkJogo" placeholder="🔗 COLE AQUI O LINK EXATO DO JOGO" 
+                   class="w-full bg-input rounded-lg px-3 py-2 text-sm">
+
+            <div>
+                <label class="text-sm font-medium mb-2 block">🖼️ Capa do jogo:</label>
+                <input type="file" id="arquivoCapa" accept="image/*" onchange="carregarArquivo(this)">
+                <label for="arquivoCapa" class="botao-galeria text-white cursor-pointer">
+                    <i class="fa fa-camera text-lg"></i> ESCOLHER DA GALERIA
+                </label>
+                <input id="capa" placeholder="Ou cole link da imagem" 
+                       class="w-full bg-input rounded-lg px-3 py-2 text-sm mt-2">
+                <button type="button" onclick="verPreviaCapa()" class="text-xs text-gray-300 mt-1">🔍 VER LINK</button>
+                <img id="previaCapa" src="" class="w-full max-h-32 object-cover rounded mt-2 hidden" alt="Pré‑visualização">
+            </div>
+
+            <textarea id="descricao" placeholder="DESCRIÇÃO E FUNÇÕES: Auto Farm, Aimbot, Auto Quest..." rows="3"
+                      class="w-full bg-input rounded-lg px-3 py-2 text-sm"></textarea>
+            <textarea id="codigo" placeholder="COLE SEU CÓDIGO AQUI" required rows="6"
+                      class="w-full bg-input rounded-lg px-3 py-2 text-xs font-mono"></textarea>
+
+            <div class="flex gap-2 pt-1">
+                <button type="submit" class="bg-purple hover:bg-lilac flex-1 py-2 rounded-lg font-medium">💾 SALVAR</button>
+                <button type="button" onclick="fecharModal()" class="bg-gray-600 hover:bg-gray-500 flex-1 py-2 rounded-lg">❌ CANCELAR</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 💾 FUNÇÕES — SEM AVISOS MAIS -->
+<script>
+let banco = JSON.parse(localStorage.getItem('rbscripts_bd') || '[]');
+let indiceAberto = null;
+
+function salvarBanco() { localStorage.setItem('rbscripts_bd', JSON.stringify(banco)); }
+
+function abrirLinkJogo(){
+    const sc = banco[indiceAberto];
+    if(sc && sc.link_jogo && sc.link_jogo.trim() !== ''){
+        window.open(sc.link_jogo.trim(), '_blank');
+    }
+}
+
+function carregarArquivo(input){
+    if(input.files && input.files[0]){
+        const leitor = new FileReader();
+        leitor.onload = function(e){
+            document.getElementById('previaCapa').src = e.target.result;
+            document.getElementById('previaCapa').classList.remove('hidden');
+            document.getElementById('capa').value = e.target.result;
+        }
+        leitor.readAsDataURL(input.files[0]);
+    }
+}
+
+function verPreviaCapa(){
+    const link = document.getElementById('capa').value.trim();
+    const img = document.getElementById('previaCapa');
+    if(link){
+        img.src = link;
+        img.classList.remove('hidden');
+        img.onerror = ()=> img.classList.add('hidden');
+    } else img.classList.add('hidden');
+}
+
+function voltarInicio(){
+    document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('ativa'));
+    document.getElementById('paginaInicial').classList.add('ativa');
+    indiceAberto = null;
+}
+
+function abrirAdd(){
+    document.getElementById('tituloModal').textContent = 'ADICIONAR NOVO SCRIPT';
+    document.getElementById('formulario').reset();
+    document.getElementById('previaCapa').classList.add('hidden');
+    document.getElementById('modalForm').style.display = 'flex';
+}
+function fecharModal(){ document.getElementById('modalForm').style.display = 'none'; }
+
+function mostrarLista(filtro=''){
+    const div = document.getElementById('lista');
+    const exata = document.getElementById('exata').checked;
+    let dados = filtro ? banco.filter(x=> exata 
+        ? x.nome.toUpperCase()===filtro.toUpperCase()||x.jogo?.toUpperCase()===filtro.toUpperCase()
+        : x.nome.toUpperCase().includes(filtro.toUpperCase())||x.jogo?.toUpperCase().includes(filtro.toUpperCase())) : banco;
+
+    if(!dados.length){
+        div.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">Nenhum script encontrado</p>`; return;
+    }
+    div.innerHTML = '';
+    dados.forEach((sc, ind)=>{
+        const el = document.createElement('div');
+        el.className = 'bg-card rounded-xl overflow-hidden hover:ring-2 hover:ring-purple/40 cursor-pointer';
+        el.onclick = ()=> abrirDetalhe(ind);
+        el.innerHTML = `
+            <img src="${sc.capa||'https://i.imgur.com/8Zk7QfL.png'}" class="w-full h-24 object-cover bg-gray-700">
+            <div class="p-2">
+                <h4 class="font-semibold text-xs uppercase truncate">${sc.nome}</h4>
+                <p class="text-gray-400 text-[10px]">${sc.jogo||''}</p>
+            </div>`;
+        div.appendChild(el);
+    });
+}
+
+function abrirDetalhe(ind){
+    indiceAberto = ind;
+    const sc = banco[ind];
+    document.getElementById('detalheTitulo').textContent = sc.nome;
+    document.getElementById('detalheJogo').textContent = sc.jogo||'';
+    document.getElementById('detalheCapa').src = sc.capa||'https://i.imgur.com/8Zk7QfL.png';
+    document.getElementById('detalheDesc').textContent = sc.descricao||'Sem descrição';
+    document.getElementById('detalheCodigo').textContent = sc.codigo||'';
+
+    document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('ativa'));
+    document.getElementById('paginaDetalhe').classList.add('ativa');
+}
+
+function filtrar(){ mostrarLista(document.getElementById('busca').value.trim()); }
+
+function editarScriptAtual(){
+    const sc = banco[indiceAberto];
+    document.getElementById('tituloModal').textContent = 'EDITAR SCRIPT';
+    document.getElementById('indiceAtual').value = indiceAberto;
+    document.getElementById('nome').value = sc.nome;
+    document.getElementById('categoriaJogo').value = sc.jogo||'';
+    document.getElementById('linkJogo').value = sc.link_jogo||'';
+    document.getElementById('capa').value = sc.capa||'';
+    document.getElementById('descricao').value = sc.descricao||'';
+    document.getElementById('codigo').value = sc.codigo||'';
+    verPreviaCapa();
+    document.getElementById('modalForm').style.display = 'flex';
+}
+
+function excluirScriptAtual(){
+    banco.splice(indiceAberto,1); salvarBanco(); mostrarLista(); voltarInicio();
+}
+
+function copiarCodigo(){ navigator.clipboard.writeText(document.getElementById('detalheCodigo').textContent); }
+function baixarCodigo(){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([document.getElementById('detalheCodigo').textContent],{type:'text/plain'}));
+    a.download='script_'+Date.now()+'.txt'; a.click();
+}
+function executarScript(){ /* sem aviso */ }
+
+document.getElementById('formulario').addEventListener('submit', e=>{
+    e.preventDefault();
+    const dados={
+        nome:document.getElementById('nome').value.trim().toUpperCase(),
+        jogo:document.getElementById('categoriaJogo').value.trim().toUpperCase(),
+        link_jogo:document.getElementById('linkJogo').value.trim(),
+        capa:document.getElementById('capa').value.trim(),
+        descricao:document.getElementById('descricao').value.trim(),
+        codigo:document.getElementById('codigo').value.trim()
+    };
+    const idx=document.getElementById('indiceAtual').value;
+    if(idx!=='') banco[+idx]=dados; else banco.push(dados);
+    salvarBanco(); fecharModal(); mostrarLista();
+});
+
+mostrarLista();
+</script>
+
+</body>
+</html>
